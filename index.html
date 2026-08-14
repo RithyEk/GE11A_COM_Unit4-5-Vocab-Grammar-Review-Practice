@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ LEARNING HUB ⚡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #85586F;
+            --primary-hover: #633C52;
+            --secondary: #AC7D88;
+            --accent: #DFD3C3;
+            --pop-orange: #5C3A21;
+            --pop-yellow: #FFB26B;
+            --pop-teal: #4E6C50;
+            --success: #2E8B57;
+            --danger: #CD5C5C;
+            --bg-color: #21678c;
+            /* Updated background gradient to apply universally across the entire canvas/body */
+            --bg-gradient: linear-gradient(135deg, #236a91 0%, #1c5b7c 50%, #154660 100%);
+            --main-screen-gradient: linear-gradient(135deg, #236a91 0%, #1c5b7c 50%, #154660 100%);
+            --card-bg: #FAF8F5;
+            --card-border: rgba(120, 90, 60, 0.25);
+            --text-main: #2a2018;
+            --text-muted: #4a3c31;
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif !important;
+        }
+
+        h1, h2, h3, .app-header h1, .worksheet-title, .score-banner h2, .unit-section-title, .card-phrase, .modal-title, .dashboard-tab-btn {
+            font-family: 'Fredoka', cursive !important;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 16px;
+            overflow-x: hidden;
+            font-size: 1rem;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .top-nav {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .back-btn {
+            background: #ffffff;
+            border: 2.5px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-header {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--pop-orange), var(--pop-yellow), var(--pop-teal));
+        }
+
+        .header-top-info {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .header-main-title-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .header-main-title-wrap span.lightning {
+            font-size: 1.6rem;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .instructor-info {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--pop-orange);
+            box-shadow: 0 20px 40px rgba(92, 58, 33, 0.3);
+            background: #ffffff;
+        }
+
+        .menu-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .menu-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .menu-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .category-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .unit-section-title {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .category-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2.5px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px 22px;
+            text-align: left;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .category-btn:hover {
+            background: #ffffff;
+            border-color: var(--pop-orange);
+            transform: translateX(6px) scale(1.01);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-btn span.arrow {
+            color: var(--pop-orange);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .category-btn:hover span.arrow {
+            transform: translateX(4px);
+        }
+
+        .dashboard-screen-box {
+            background: var(--card-bg);
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            margin-bottom: 24px;
+        }
+
+        .dashboard-tabs-header {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+            border-bottom: 3px dashed rgba(120, 90, 60, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .dashboard-tab-btn {
+            flex: 1;
+            background: #f2ece4;
+            border: 2.5px solid var(--card-border);
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .dashboard-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 10px 25px rgba(133, 88, 111, 0.35);
+        }
+
+        .unit-content-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .unit-content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-category-group {
+            margin-bottom: 26px;
+            background: #ffffff;
+            border: 2.5px solid rgba(120, 90, 60, 0.18);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .review-category-group:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .review-category-heading {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(120, 90, 60, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+
+        .review-tags-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .word-badge {
+            background: #fdfbf7;
+            border: 2.5px solid rgba(133, 88, 111, 0.3);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .word-badge:hover {
+            background: var(--pop-orange);
+            color: white;
+            border-color: var(--pop-orange);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(92, 58, 33, 0.35);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border: 3.5px solid var(--primary);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 580px;
+            padding: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            position: relative;
+            animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 18px; right: 18px;
+            background: #f2ece4;
+            border: 2.5px solid var(--card-border);
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .explanation-box {
+            background: #fef6ec;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 5px solid var(--pop-orange);
+            font-size: 0.98rem;
+            color: var(--text-main);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .usage-box {
+            background: #f4ede4;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border-left: 5px solid var(--primary);
+            font-size: 0.98rem;
+            color: var(--text-main);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .examples-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .examples-list li {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            background: #f2ece4;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .practice-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .practice-type-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .practice-worksheet {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .worksheet-title {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed rgba(120, 90, 60, 0.2);
+        }
+
+        .sample-box {
+            background: #fff8e8;
+            border: 2px dashed var(--pop-orange);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .sample-box strong {
+            color: var(--primary);
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 6px;
+            font-family: "Bookman Old Style", Georgia, serif !important;
+        }
+
+        .question-row {
+            background: #ffffff;
+            border: 2.5px solid rgba(120, 90, 60, 0.2);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .question-row:hover {
+            border-color: var(--pop-orange);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .question-row.correct-row {
+            background: #f0fdf4;
+            border-color: var(--success);
+            box-shadow: 0 8px 25px rgba(4, 120, 87, 0.12);
+        }
+
+        .question-row.incorrect-row {
+            background: #fef2f2;
+            border-color: var(--danger);
+            box-shadow: 0 8px 25px rgba(185, 28, 28, 0.12);
+        }
+
+        .question-statement {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .text-input {
+            width: 100%;
+            background: #fefdfb;
+            color: var(--text-main);
+            border: 2.5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--pop-orange);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(92, 58, 33, 0.2);
+        }
+
+        .dropdown-select {
+            width: 100%;
+            background: #fefdfb;
+            color: var(--text-main);
+            border: 2.5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-select:focus {
+            border-color: var(--pop-orange);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(92, 58, 33, 0.2);
+        }
+
+        .dropdown-select option {
+            background: #ffffff;
+            color: var(--text-main);
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .mcq-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mcq-option-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fefdfb;
+            border: 2.5px solid var(--card-border);
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .mcq-option-label:hover {
+            border-color: var(--pop-orange);
+            background: #ffffff;
+        }
+
+        .mcq-option-label input[type="radio"] {
+            transform: scale(1.2);
+        }
+
+        .row-feedback {
+            margin-top: 6px;
+            font-size: 0.98rem;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(250, 248, 245, 0.95);
+            border-left: 5px solid var(--pop-orange);
+            line-height: 1.4;
+        }
+
+        .row-feedback.show {
+            display: block;
+        }
+
+        .correct-text {
+            color: #047857;
+            font-weight: 800;
+        }
+
+        .wrong-text {
+            color: #b91c1c;
+            font-weight: 800;
+        }
+
+        .submit-worksheet-btn {
+            background: linear-gradient(135deg, #5C3A21 0%, #3D2514 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.15rem;
+            font-family: 'Fredoka', cursive !important;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(92, 58, 33, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 18px;
+        }
+
+        .submit-worksheet-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(92, 58, 33, 0.5);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .card-box:hover {
+            background: #ffffff;
+            border-color: var(--pop-orange);
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .score-banner {
+            background: linear-gradient(135deg, #FAF8F5 0%, #fef3c7 100%);
+            border: 3.5px solid var(--pop-orange);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .score-banner.show {
+            display: block;
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .score-banner h2 {
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .score-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--pop-orange);
+            margin-bottom: 8px;
+            font-family: 'Fredoka', cursive !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- MAIN CHOICE SCREEN (SELECT BETWEEN VOCABULARY AND GRAMMAR) -->
+    <div id="main-choice-screen" class="screen active">
+        <div class="app-header">
+            <div class="header-top-info">PSIS • LEVEL GE11A</div>
+            <div class="header-main-title-wrap">
+                <span class="lightning">&#9889;</span>
+                <h1>SELECT LEARNING SUBJECT</h1>
+                <span class="lightning">&#9889;</span>
+            </div>
+            <div class="instructor-info">Subject: Communication &nbsp;|&nbsp; Instructor: Prak KeorithyEk</div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="goToVocabularyHome()">
+                <div class="icon">📚</div>
+                <h2>Vocabulary Arena</h2>
+                <p>Explore Unit 4 & Unit 5 vocabulary hubs, review expressions, and test your skills with gap-fills and matching!</p>
+            </div>
+            <div class="menu-card" onclick="goToGrammarHub()">
+                <div class="icon">⚡</div>
+                <h2>Grammar Practice</h2>
+                <p>Access Unit 4 & Unit 5 grammar exercises including cleft sentences, adverb clauses, and indirect speech!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOCABULARY HOME / HOMEPAGE -->
+    <div id="home-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Subject Choice</button>
+        </div>
+        <div class="app-header">
+            <div class="header-top-info">PSIS • LEVEL GE11A</div>
+            <div class="header-main-title-wrap">
+                <span class="lightning">&#9889;</span>
+                <h1>UNIT 4 & 5 VOCABULARY ARENA</h1>
+                <span class="lightning">&#9889;</span>
+            </div>
+            <div class="instructor-info">Subject: Communication &nbsp;|&nbsp; Instructor: Prak KeorithyEk</div>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="goToScreen('review-dashboard-screen', true)">
+                <div class="icon">🚀</div>
+                <h2>Vocabulary Review Hub</h2>
+                <p>Explore Unit 4 & Unit 5 with clear situational guidance and scenario-based examples!</p>
+            </div>
+            <div class="menu-card" onclick="goToScreen('practice-category-screen', true)">
+                <div class="icon">🎯</div>
+                <h2>Practice Arena</h2>
+                <p>Test your skills with interactive worksheet gap-fills, definition matching, instant color grading & full explanations!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAMMAR HUB SCREEN -->
+    <div id="grammar-home-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Subject Choice</button>
+        </div>
+        <div class="app-header">
+            <div class="header-top-info">PSIS • LEVEL GE11A</div>
+            <div class="header-main-title-wrap">
+                <span class="lightning">&#9889;</span>
+                <h1>UNIT 4 & 5 GRAMMAR PRACTICE</h1>
+                <span class="lightning">&#9889;</span>
+            </div>
+            <div class="instructor-info">Subject: Communication &nbsp;|&nbsp; Instructor: Prak KeorithyEk</div>
+        </div>
+
+        <div class="unit-section-title" style="text-shadow: none; color: var(--text-main); font-weight: 800;">Select a Lesson to Practice:</div>
+        <div class="cards-grid">
+            <div class="card-box" onclick="openGrammarExerciseList('u4l1')">
+                <div class="card-icon">🚀</div>
+                <div class="card-title">U4L1: Cleft Sentences</div>
+                <div class="card-desc">Practice emphasizing noun phrases using It & What structures with full comprehensive items and sample guides.</div>
+            </div>
+            
+            <div class="card-box" onclick="openGrammarExerciseList('u4l2')">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">U4L2: Adverb Clauses</div>
+                <div class="card-desc">Test your understanding of condition clauses, dropdown completions, and conditional meanings.</div>
+            </div>
+            
+            <div class="card-box" onclick="openGrammarExerciseList('u5l1')">
+                <div class="card-icon">💬</div>
+                <div class="card-title">U5L1&2: Indirect Speech</div>
+                <div class="card-desc">Work on backshifts, reporting verbs using double quotes, direct-to-indirect transformations, and embedded questions.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAMMAR EXERCISE LIST SELECTION SCREEN -->
+    <div id="grammar-exercise-list-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Grammar Lessons</button>
+        </div>
+        <div class="app-header" style="margin-bottom: 20px;">
+            <div class="header-top-info">PSIS • LEVEL GE11A</div>
+            <div class="header-main-title-wrap">
+                <span class="lightning">&#9889;</span>
+                <h2 id="grammar-lesson-main-title" style="font-size: 1.8rem; margin: 0; text-transform: uppercase;">Select Exercise</h2>
+                <span class="lightning">&#9889;</span>
+            </div>
+            <div class="instructor-info" style="font-size: 1rem; margin-top: 5px;">Choose which exercise you want to work on</div>
+        </div>
+        <div class="cards-grid" id="grammar-exercise-cards-container"></div>
+    </div>
+
+    <!-- GRAMMAR WORKSHEET PRACTICE SCREEN -->
+    <div id="grammar-worksheet-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">⬅ Back to Exercises</button>
+        </div>
+
+        <div class="score-banner" id="grammar-score-banner">
+            <h2>Fantastic Job! Score Result</h2>
+            <div class="score-number" id="grammar-score-display-num">0 / 0</div>
+            <p style="color: var(--text-muted); font-weight: 800; font-size: 1.2rem;">Review your color-coded answers and correct solutions below.</p>
+        </div>
+
+        <div class="practice-worksheet">
+            <div class="worksheet-title" id="grammar-worksheet-title-text">Exercise Worksheet</div>
+            <div id="grammar-worksheet-questions-container"></div>
+            <button class="submit-worksheet-btn" id="grammar-submit-worksheet-btn" onclick="submitGrammarWorksheet()">Submit All Answers</button>
+        </div>
+    </div>
+
+    <!-- BIG SCREEN DASHBOARD REVIEW SCREEN -->
+    <div id="review-dashboard-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Vocabulary Menu</button>
+        </div>
+        
+        <div class="app-header" style="margin-bottom: 16px;">
+            <div class="header-top-info">Interactive Study Dashboard</div>
+            <div class="header-main-title-wrap">
+                <span class="lightning">&#9889;</span>
+                <h2 style="font-size: 1.8rem; margin:0;">VOCABULARY EXPLORATION HUB</h2>
+                <span class="lightning">&#9889;</span>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 6px; font-weight: 700;">Tap any phrase to see when to use it, its specific nuance, and real-life scenario examples!</p>
+        </div>
+
+        <div class="dashboard-screen-box">
+            <div class="dashboard-tabs-header">
+                <button class="dashboard-tab-btn active" id="tab-btn-unit4" onclick="switchDashboardTab('Unit 4')">🔥 Unit 4 Vocabulary</button>
+                <button class="dashboard-tab-btn" id="tab-btn-unit5" onclick="switchDashboardTab('Unit 5')">✨ Unit 5 Vocabulary</button>
+            </div>
+
+            <div class="unit-content-panel active" id="panel-Unit-4">
+                <div id="categories-container-Unit-4"></div>
+            </div>
+
+            <div class="unit-content-panel" id="panel-Unit-5">
+                <div id="categories-container-Unit-5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WORD DETAIL POPUP MODAL -->
+    <div class="modal-overlay" id="word-modal" onclick="closeWordModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-close-btn" onclick="closeWordModalDirect()">✕</div>
+            <div class="card-tag" id="modal-category-tag" style="margin-bottom: 8px; font-weight: 800; color: var(--pop-orange); font-size: 0.95rem;">Category</div>
+            <h2 class="modal-title" id="modal-phrase">Phrase</h2>
+            <div class="explanation-box" id="modal-explanation">Explanation</div>
+            <div class="usage-box" id="modal-usage">Usage</div>
+            <p style="font-weight: 800; margin-bottom: 8px; color: var(--primary); font-size: 0.98rem;">🎬 Scenario Examples:</p>
+            <ul class="examples-list" id="modal-examples"></ul>
+        </div>
+    </div>
+
+    <!-- PRACTICE CATEGORY SELECTION -->
+    <div id="practice-category-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Vocabulary Menu</button>
+        </div>
+        <div class="app-header" style="margin-bottom: 16px;">
+            <h2 style="font-size: 1.6rem;">🎯 Choose Practice Category</h2>
+        </div>
+        <div class="category-container" id="practice-categories-list"></div>
+    </div>
+
+    <!-- PRACTICE TYPE SELECTION -->
+    <div id="practice-type-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">← Back to Categories</button>
+        </div>
+        <div class="app-header" style="margin-bottom: 16px;">
+            <h2 style="font-size: 1.6rem;" id="practice-selected-title">Category</h2>
+            <p style="font-size: 0.95rem; color: var(--text-muted); font-weight: 700;">Choose your favorite practice mode</p>
+        </div>
+
+        <div class="practice-type-grid">
+            <div class="menu-card" onclick="startWorksheetSession('meaning')">
+                <div class="icon">🧩</div>
+                <h2>Mode 1: Context Gap-Filling</h2>
+                <p>Complete sentence contexts where target expressions are replaced by blanks using interactive dropdowns.</p>
+            </div>
+            <div class="menu-card" onclick="startWorksheetSession('definition')">
+                <div class="icon">💡</div>
+                <h2>Mode 2: Definition Matching</h2>
+                <p>Match target expressions accurately based on precise definition guidelines and scenarios.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WORKSHEET PRACTICE SCREEN -->
+    <div id="practice-worksheet-screen" class="screen">
+        <div class="top-nav">
+            <button class="back-btn" onclick="goBack()">🏠 Back to Categories</button>
+        </div>
+
+        <div class="score-banner" id="score-banner">
+            <h2>🎉 Fantastic Job! Score Result 🏆</h2>
+            <div class="score-number" id="score-display-num">0 / 0</div>
+            <p style="color: var(--text-muted); font-weight: 800; font-size: 1rem;">Review your color-coded answers and explanations below.</p>
+        </div>
+
+        <div class="practice-worksheet">
+            <div class="worksheet-title" id="worksheet-title-text">Exercise Worksheet</div>
+            <div id="worksheet-questions-container"></div>
+            <button class="submit-worksheet-btn" id="submit-worksheet-btn" onclick="submitWorksheet()">Submit All Answers 🚀</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const vocabData = [
+        /* ================= UNIT 4: ANGER & PERSONALITY ================= */
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "lost my cool",
+            explanation: "Got very angry or lost emotional control in a given moment.",
+            usage: "When to use it: Use in everyday casual talk when you (or someone else) temporarily failed to keep calm during a frustrating moment.",
+            examples: [
+                "Scenario (Tech Frustration): When my computer crashed right before submitting my final exam, I completely lost my cool and slammed the desk.",
+                "Scenario (Queues): She lost her cool when someone deliberately cut right in front of her at the grocery store line.",
+                "Scenario (Advice): Even when negotiations get tough under high pressure, try not to lose your cool."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "flew off the handle",
+            explanation: "Started expressing extreme anger suddenly and unexpectedly.",
+            usage: "When to use it: Use when someone reacts with disproportionate, shocking rage over a relatively minor trigger or mistake.",
+            examples: [
+                "Scenario (Accidental Damage): Dad flew off the handle instantly when he saw a tiny scratch on the car door.",
+                "Scenario (Minor Mistake): There is no need to fly off the handle just because the coffee order was slightly mixed up.",
+                "Scenario (Workplace Outburst): He flew off the handle and started shouting at everyone in the office over a missing pen."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "set someone off",
+            explanation: "To make someone angry or trigger an emotional outburst.",
+            usage: "When to use it: Use when talking about a specific action, remark, or event that acts as the direct spark for another person's anger.",
+            examples: [
+                "Scenario (Bringing Up the Past): Bringing up his past mistakes in front of guests is a surefire way to set him off.",
+                "Scenario (Sarcasm): That sarcastic remark about her cooking really set her off during dinner.",
+                "Scenario (Triggers): Certain loud chewing noises tend to set off his annoyance immediately."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "tell someone off",
+            explanation: "To speak angrily to someone to reprimand them for their bad behavior.",
+            usage: "When to use it: Use when someone confronts a person directly and scolds them face-to-face for treating others poorly.",
+            examples: [
+                "Scenario (Bad Service): She decided to tell the rude restaurant manager off after receiving terrible customer service.",
+                "Scenario (Bad Parking): He marched outside and told the neighbor off for parking in his assigned spot.",
+                "Scenario (Standing Up): It feels empowering to tell someone off when they treat you disrespectfully."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "make a big issue of it",
+            explanation: "Would not stop complaining or making a minor matter seem massive.",
+            usage: "When to use it: Use to criticize someone who is exaggerating a small mistake and turning a trifle into an unnecessary conflict.",
+            examples: [
+                "Scenario (Small Typos): It was just a minor formatting typo on the flyer, but he had to make a big issue of it.",
+                "Scenario (Minor Delays): Don't make a big issue of it; the package arrived only two minutes late.",
+                "Scenario (Blowing Things Out of Proportion): She made a big issue of it when her friend borrowed a pen without asking."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Zoom in phrases",
+            phrase: "make up",
+            explanation: "To make peace and reconcile after having an argument.",
+            usage: "When to use it: Use positively when two people settle their differences, apologize, and restore their friendship.",
+            examples: [
+                "Scenario (Post-Argument): After a brief argument over who forgot to wash dishes, the two roommates quickly made up.",
+                "Scenario (Bedtime Rule): It is a family rule to apologize and make up before going to sleep.",
+                "Scenario (Reconciliation): They hugged and made up after clearing up a simple misunderstanding."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be a perfectionist",
+            explanation: "Refusing to accept any standard short of perfection; highly meticulous.",
+            usage: "When to use it: Use to describe someone who obsesses over flawless details in work or creative projects.",
+            examples: [
+                "Scenario (Designing Slides): As a perfectionist, she spent six hours editing every single animation and color on the presentation deck.",
+                "Scenario (Exhaustion): Being a perfectionist can be exhausting when working under tight deadlines.",
+                "Scenario (Housework): He is such a perfectionist that he repaints the entire wall if he sees a single brush streak."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be judgmental",
+            explanation: "Having or displaying an overly critical point of view toward others.",
+            usage: "When to use it: Use when someone is quick to evaluate, criticize, and condemn other people's lifestyle choices.",
+            examples: [
+                "Scenario (Open Mind): Try not to be judgmental before you hear the whole story behind his career change.",
+                "Scenario (Social Anxiety): Her judgmental attitude makes people hesitant to share their creative ideas in meetings.",
+                "Scenario (Fashion): He can be quite judgmental about other people's casual clothing choices."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be a procrastinator",
+            explanation: "Someone who habitually delays or postpones tasks.",
+            usage: "When to use it: Use to describe someone who always waits until the absolute last minute to do important duties.",
+            examples: [
+                "Scenario (All-Nighter Essays): As a notorious procrastinator, he always writes his research essays the night before the deadline.",
+                "Scenario (Stress): Being a procrastinator causes unnecessary panic right before final exams.",
+                "Scenario (Habit Change): She realized she needed to stop being a procrastinator to finish her degree on time."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be a hothead",
+            explanation: "A volatile person who is easily angered or quick to fight.",
+            usage: "When to use it: Use as a noun phrase to warn others about an impulsive, short-tempered individual.",
+            examples: [
+                "Scenario (Sports Field): Everyone knew him as a hothead who got into shouting matches on the soccer field.",
+                "Scenario (Warning): Don't provoke him with teasing; you know he's a hothead.",
+                "Scenario (Teamwork): Being a hothead rarely helps resolve professional disagreements."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be negative",
+            explanation: "Expressing an unfavorable or pessimistic attitude consistently.",
+            usage: "When to use it: Use when someone constantly focuses on the worst possible outcomes or complains about everything.",
+            examples: [
+                "Scenario (Team Morale): It is difficult to stay motivated when surrounded by negative people in the office.",
+                "Scenario (New Projects): She tends to be negative whenever a new innovative project is introduced.",
+                "Scenario (Mindset): Try to replace negative thoughts with optimistic solutions."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be over-sensitive",
+            explanation: "Easily offended or hurt by minor remarks or critiques.",
+            usage: "When to use it: Use when someone takes innocent jokes, banter, or light feedback way too personally.",
+            examples: [
+                "Scenario (Feedback): He can be over-sensitive when receiving constructive feedback from his boss.",
+                "Scenario (Banter): Don't take her comments so seriously; she's just over-sensitive today.",
+                "Scenario (Misunderstanding): Being over-sensitive can make casual teasing feel like a severe personal attack."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be controlling",
+            explanation: "Attempting to dominate or dictate how others act and work.",
+            usage: "When to use it: Use when describing someone who refuses to delegate and tries to micromanage everyone around them.",
+            examples: [
+                "Scenario (Micromanagement): Working under a controlling manager can stifle team creativity and autonomy.",
+                "Scenario (Intentions): She didn't mean to be controlling during group work, she just wanted everything organized.",
+                "Scenario (Relationships): Healthy relationships require trust rather than being controlling."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Personality Traits",
+            phrase: "be disorganized",
+            explanation: "Lacking order, neatness, or systematic planning in daily life.",
+            usage: "When to use it: Use when someone struggles to keep their physical space, schedule, or files in order.",
+            examples: [
+                "Scenario (Messy Desk): His desk was so disorganized that he couldn't find his passport for the flight.",
+                "Scenario (Study Habits): Being disorganized makes studying for finals twice as hard.",
+                "Scenario (Improvement): She is working hard with a planner to fix her disorganized schedule."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "lose one's temper",
+            explanation: "To fail to restrain one's anger.",
+            usage: "When to use it: Use as the most standard, common phrase when someone shouts or shows visible frustration.",
+            examples: [
+                "Scenario (Crossed Lines): I rarely lose my temper, but that rude customer service crossed the line.",
+                "Scenario (Sports): The coach lost his temper and yelled at the referee over a bad call.",
+                "Scenario (Self-Control): Take a deep breath before you lose your temper in front of clients."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "blow one's top",
+            explanation: "To become extremely angry all at once.",
+            usage: "When to use it: Use as a vivid idiom for an explosive, sudden release of built-up frustration (like a volcano).",
+            examples: [
+                "Scenario (Unauthorized Use): When my brother borrowed my brand-new car without asking, I blew my top.",
+                "Scenario (Boss Reaction): The boss will blow his top if he finds out the report wasn't submitted.",
+                "Scenario (Tech Glitch): She blew her top when the internet cut out right during her online job interview."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "flip out",
+            explanation: "To react with extreme excitement or anger.",
+            usage: "When to use it: Use casually among friends when someone goes wild or frantic with sudden panic, shock, or anger.",
+            examples: [
+                "Scenario (Report Cards): My parents will flip out when they see my failing final exam grades.",
+                "Scenario (Car Scratches): He flipped out when someone accidentally scratched his brand-new motorcycle.",
+                "Scenario (Calming Down): There's no reason to flip out over a spilled cup of coffee on the table."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "lose it",
+            explanation: "To completely lose emotional self-control.",
+            usage: "When to use it: Use when a person reaches their absolute breaking point under immense, accumulated stress.",
+            examples: [
+                "Scenario (Endless Waiting): After waiting in line at the DMV for three hours, I finally lost it and complained.",
+                "Scenario (Tears of Frustration): She lost it and started crying tears of pure frustration.",
+                "Scenario (Professionalism): Keep calm; don't lose it in front of the board members."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "go bananas",
+            explanation: "To go wild or become crazed with anger or excitement.",
+            usage: "When to use it: Use informally to describe chaotic, frantic excitement or hysterical anger over a mess or surprise.",
+            examples: [
+                "Scenario (Sports Victory): The fans went bananas when the home team scored the winning goal in overtime.",
+                "Scenario (Dirty Floors): Mom went bananas when she saw muddy paw prints all over her white rug.",
+                "Scenario (Shopping): People tend to go bananas during Black Friday holiday sales."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to express anger",
+            phrase: "go ballistic",
+            explanation: "To rage out or become furiously angry.",
+            usage: "When to use it: Use in dramatic storytelling when someone goes completely berserk and yells loudly.",
+            examples: [
+                "Scenario (Database Crash): The IT manager went ballistic when the entire server database crashed without backup.",
+                "Scenario (Lost Items): He will go ballistic if you lose his favorite vinyl record.",
+                "Scenario (Flight Cancellation): She went ballistic upon discovering her flight was cancelled without explanation."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to handling anger",
+            phrase: "hold it in/keep it inside",
+            explanation: "Suppressing or bottling up one's emotions rather than expressing them.",
+            usage: "When to use it: Use when advising someone that hiding their negative feelings instead of talking is unhealthy.",
+            examples: [
+                "Scenario (Health Advice): Instead of holding it in, it's much healthier to talk about your frustrations with a friend.",
+                "Scenario (Explosion): He tends to keep his anger inside until he suddenly explodes over nothing.",
+                "Scenario (Stress): Holding it in can lead to major stress, headaches, and burnout."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to handling anger",
+            phrase: "let It go/ shrug it off",
+            explanation: "To decide not to worry or care about something upsetting.",
+            usage: "When to use it: Use when encouraging someone to dismiss petty annoyances and move on instead of fighting.",
+            examples: [
+                "Scenario (Petty Comments): That rude comment wasn't worth fighting over, so I decided to let it go.",
+                "Scenario (Resilience): Learn to shrug off minor criticisms and focus entirely on your main goals.",
+                "Scenario (Vacation Mood): She decided to let it go and enjoy her relaxing beach vacation."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to handling anger",
+            phrase: "vent",
+            explanation: "To give free expression to strong emotion or complaints.",
+            usage: "When to use it: Use when talking about talking out your frustrations to a supportive listener to feel better.",
+            examples: [
+                "Scenario (Friend Support): Call me anytime you need to vent about your stressful day at work.",
+                "Scenario (Relief): Venting to a trusted friend helps relieve pent-up frustration.",
+                "Scenario (Problem Solving): He vented his anger by talking through the root problem."
+            ]
+        },
+        {
+            unit: "Unit 4",
+            category: "Phrases to handling anger",
+            phrase: "let off steam",
+            explanation: "To release pent-up energy or strong emotions, often via exercise or hobbies.",
+            usage: "When to use it: Use when describing physical activities or hobbies used to burn off stress.",
+            examples: [
+                "Scenario (Running): I usually go for a long run after work to let off steam.",
+                "Scenario (Gaming): Playing video games for an hour is his favorite way to let off steam.",
+                "Scenario (Post-Exam): Going to the gym helps me let off steam after grueling exams."
+            ]
+        },
+
+        /* ================= UNIT 5: HUMOR & JOKES ================= */
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's so funny",
+            explanation: "A direct expression of amusement at a joke or story.",
+            usage: "When to use it: Use as a standard, everyday reaction when you genuinely laugh at something amusing.",
+            examples: [
+                "Scenario (Everyday Laugh): 'That's so funny! I can't stop laughing at that funny meme.'",
+                "Scenario (Punchline): When she told the punchline, everyone in the room agreed, 'That's so funny.'",
+                "Scenario (Sharing): 'Send me that funny video clip again; that's so funny!'"
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's a hoot",
+            explanation: "An idiom expressing that something is immensely amusing or hilarious.",
+            usage: "When to use it: Use in casual conversation when a quirky situation, eccentric person, or story is delightfully entertaining.",
+            examples: [
+                "Scenario (Storytelling): Your grandfather's funny childhood storytelling is always a hoot.",
+                "Scenario (Comedy Show): We went to the comedy club last night and the improvisational show was a hoot.",
+                "Scenario (Fun Memories): Looking back at those old photos, that trip was a real hoot!"
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's hilarious",
+            explanation: "Extremely funny; causing loud or continuous laughter.",
+            usage: "When to use it: Use when something is far funnier than average and makes you burst into loud laughter.",
+            examples: [
+                "Scenario (Impressions): His spot-on impression of the strict teacher was absolutely hilarious.",
+                "Scenario (Movies): That comedy movie had the entire theater laughing because it's hilarious from start to finish.",
+                "Scenario (Photos): She posted a hilarious picture of her cat wearing tiny sunglasses."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's hysterical",
+            explanation: "Uncontrollably funny or causing wild laughter.",
+            usage: "When to use it: Use when a joke makes you laugh so hard you have tears in your eyes and can barely breathe.",
+            examples: [
+                "Scenario (Uncontrollable Laughter): We were crying with laughter because his joke about the cat was hysterical.",
+                "Scenario (TV Skits): That comedy sketch on TV last night was hysterical.",
+                "Scenario (Parties): His funny dance moves at the party were hysterical."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's too much",
+            explanation: "Expressing that something is overwhelmingly funny or absurd.",
+            usage: "When to use it: Use when witty banter or a ridiculous situation becomes almost too funny to handle.",
+            examples: [
+                "Scenario (Belly Laugh): 'Stop telling jokes, my stomach hurts from laughing—that's too much!'",
+                "Scenario (Costumes): When he showed up in that ridiculous dinosaur costume, I said, 'Oh man, that's too much.'",
+                "Scenario (Banter): The witty banter between the talk show hosts is just too much."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that cracks me up",
+            explanation: "To cause someone to laugh loudly or uncontrollably.",
+            usage: "When to use it: Use as a phrasal verb when a specific recurring action or joke always makes you burst out laughing.",
+            examples: [
+                "Scenario (Pets): Whenever my dog chases its own tail in circles, it cracks me up.",
+                "Scenario (Classic Jokes): That funny pun always cracks me up no matter how many times I hear it.",
+                "Scenario (Expressions): His funny facial expressions during the play cracked everyone up."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Understanding to Humor",
+            phrase: "that's priceless",
+            explanation: "Extremely amusing or featuring a wonderfully funny reaction.",
+            usage: "When to use it: Use when a funny moment, surprise, or facial expression is so unique and perfect it's worth treasuring.",
+            examples: [
+                "Scenario (Surprise Reactions): The shocked look on his face when he won the prize was priceless.",
+                "Scenario (Comebacks): That witty comeback to the heckler in the audience was priceless.",
+                "Scenario (Photos): Capturing that funny moment on camera was priceless."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Not Understanding Humor",
+            phrase: "I don't get it",
+            explanation: "Stating that you fail to comprehend the point or humor of a joke.",
+            usage: "When to use it: Use honestly when a punchline or joke makes zero logical sense to you.",
+            examples: [
+                "Scenario (Confusing Puns): Everyone else in the room is laughing, but honestly, I don't get it.",
+                "Scenario (Asking for Help): 'Could you explain the punchline because I don't get it?'",
+                "Scenario (Subtle Humor): That pun was way too subtle for me; I don't get it."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Not Understanding Humor",
+            phrase: "I must have missed something",
+            explanation: "Indicating that you lost track of the context required to understand the joke.",
+            usage: "When to use it: Use when you feel you lacked the background information or backstory needed to understand a reference.",
+            examples: [
+                "Scenario (Inside Jokes): 'Why is everyone laughing? I must have missed something.'",
+                "Scenario (Distraction): I tuned out for a second and must have missed something important in the story.",
+                "Scenario (References): That reference went right over my head; I must have missed something."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Not Understanding Humor",
+            phrase: "that went over my head",
+            explanation: "Too complex, subtle, or sophisticated to be understood.",
+            usage: "When to use it: Use when a joke was too intellectual, academic, or subtle for your immediate grasp.",
+            examples: [
+                "Scenario (Science Jokes): The complex scientific physics joke went right over my head.",
+                "Scenario (Movie References): I didn't catch the classic movie reference; it went over my head.",
+                "Scenario (Satire): That subtle satirical commentary definitely went over my head."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Expressing Not Understanding Humor",
+            phrase: "run that buy me again",
+            explanation: "Asking someone to repeat or explain a joke or statement.",
+            usage: "When to use it: Use casually to ask someone to re-explain a punchline you missed because they spoke too fast.",
+            examples: [
+                "Scenario (Missed Setup): 'I didn't catch the setup of that joke—could you run that by me again?'",
+                "Scenario (Re-explaining): 'Run that by me again; why was that funny?'",
+                "Scenario (Fast Talking): That was fast, please run that by me again."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "Verbal joke",
+            explanation: "A joke delivered through spoken words, puns, or witty wordplay.",
+            usage: "When to use it: Use when discussing humor that relies on language, puns, and storytelling rather than physical action.",
+            examples: [
+                "Scenario (Speeches): He opened his conference speech with a clever verbal joke that amused the audience.",
+                "Scenario (Puns): Puns and clever wordplay are classic examples of a verbal joke.",
+                "Scenario (Icebreakers): She loves telling a quick verbal joke to break the ice at meetings."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "political joke",
+            explanation: "Humor centered around politics, politicians, and government policies.",
+            usage: "When to use it: Use when referring to satirical humor about government leaders, elections, and laws.",
+            examples: [
+                "Scenario (Late-Night Shows): Late-night talk shows love featuring a satirical political joke about election season.",
+                "Scenario (Lightening Mood): Voters often share a political joke to lighten tense election seasons.",
+                "Scenario (Legislation): That political joke poked fun at the new tax legislation."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "an ethnic joke",
+            explanation: "Jokes that play on stereotypes associated with particular ethnic groups.",
+            usage: "When to use it: Use cautiously in academic or cultural discussions about stereotype-based humor.",
+            examples: [
+                "Scenario (Comedy Clubs): Modern comedy clubs generally avoid telling an ethnic joke to maintain cultural respect.",
+                "Scenario (Cultural Sensitivity): Cultural humor requires care so that an ethnic joke isn't offensive.",
+                "Scenario (Sociology): Sociologists study how perceptions of an ethnic joke change over time."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "a sexist joke",
+            explanation: "Humor based on gender stereotypes or demeaning a specific gender.",
+            usage: "When to use it: Use when addressing inappropriate workplace humor or studying gender representation in media.",
+            examples: [
+                "Scenario (Workplace Rules): Professional workplaces have strict zero-tolerance policies for a sexist joke.",
+                "Scenario (Unprofessionalism): Making a sexist joke is neither professional nor amusing.",
+                "Scenario (Apologies): He apologized immediately after accidentally telling an inappropriate sexist joke."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "a dirty joke",
+            explanation: "A risqué or vulgar joke containing adult themes.",
+            usage: "When to use it: Use when discussing adult-oriented, taboo humor told informally among close adult friends.",
+            examples: [
+                "Scenario (Formal Dinners): He knew better than to tell a dirty joke at a formal family dinner.",
+                "Scenario (Standup): Standup comedians sometimes test taboo boundaries with a dirty joke.",
+                "Scenario (Casual Bars): That bar was famous for patrons whispering a dirty joke across tables."
+            ]
+        },
+        {
+            unit: "Unit 5",
+            category: "Types of jokes",
+            phrase: "a practical joke",
+            explanation: "A trick played on someone to make them look foolish or surprise them playfully.",
+            usage: "When to use it: Use when describing harmless pranks and playful tricks played on friends or colleagues.",
+            examples: [
+                "Scenario (Office Pranks): Putting fake rubber spiders in the desk drawer is a classic practical joke.",
+                "Scenario (April Fools): He loves playing a harmless practical joke on his coworkers on April Fools' Day.",
+                "Scenario (Safety): Make sure a practical joke doesn't cause any real harm or distress."
+            ]
+        }
+    ];
+
+    const grammarExerciseData = {
+        u4l1: {
+            title: "U4L1: Cleft Sentences",
+            sections: [
+                {
+                    heading: "Exercise 1: Write cleft sentences with It, emphasizing the underlined noun phrase.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Original Sentence: The heavy rain caused the cancellation of the match.<br>Cleft Transformation: It was the heavy rain that caused the cancellation of the match.",
+                    items: [
+                        { id: "u4l1_1", prompt: "The constant complaining about the schedule was completely unacceptable.<br>&rarr;", type: "text", answers: ["It's the constant complaining about the schedule that was completely unacceptable", "It was the constant complaining about the schedule that was completely unacceptable", "It is the constant complaining about the schedule that was completely unacceptable", "It's the constant complaining about the schedule that's completely unacceptable"] },
+                        { id: "u4l1_2", prompt: "The way they ignore safety rules worries me.<br>&rarr;", type: "text", answers: ["It's the way they ignore safety rules that worries me", "It was the way they ignore safety rules that worries me", "It is the way they ignore safety rules that worries me"] },
+                        { id: "u4l1_3", prompt: "Tomorrow morning's workshop might give you some tips for managing your time better.<br>&rarr;", type: "text", answers: ["It's tomorrow morning's workshop that might give you some tips for managing your time better", "It was tomorrow morning's workshop that might give you some tips for managing your time better", "It is tomorrow morning's workshop that might give you some tips for managing your time better"] },
+                        { id: "u4l1_4", prompt: "David's pessimistic attitude always stands in the way of his success.<br>&rarr;", type: "text", answers: ["It's David's pessimistic attitude that always stands in the way of his success", "It was David's pessimistic attitude that always stands in the way of his success", "It is David's pessimistic attitude that always stands in the way of his success"] },
+                        { id: "u4l1_5", prompt: "The lack of preparation caused most of the delays in the assignment.<br>&rarr;", type: "text", answers: ["It's the lack of preparation that caused most of the delays in the assignment", "It was the lack of preparation that caused most of the delays in the assignment", "It is the lack of preparation that caused most of the delays in the assignment"] },
+                        { id: "u4l1_6", prompt: "Her sudden choice to resign shocked everyone.<br>&rarr;", type: "text", answers: ["It's her sudden choice to resign that shocked everyone", "It was her sudden choice to resign that shocked everyone", "It is her sudden choice to resign that shocked everyone"] },
+                        { id: "u4l1_7", prompt: "The loud music made it difficult for me to concentrate on my reading.<br>&rarr;", type: "text", answers: ["It's the loud music that made it difficult for me to concentrate on my reading", "It was the loud music that made it difficult for me to concentrate on my reading", "It is the loud music that made it difficult for me to concentrate on my reading"] },
+                        { id: "u4l1_8", prompt: "His arrogant behavior toward his classmates angers his peers.<br>&rarr;", type: "text", answers: ["It's his arrogant behavior toward his classmates that angers his peers", "It was his arrogant behavior toward his classmates that angers his peers", "It is his arrogant behavior toward his classmates that angers his peers"] },
+                        { id: "u4l1_9", prompt: "The sudden drop in temperature ruined our outdoor plans for the weekend.<br>&rarr;", type: "text", answers: ["It's the sudden drop in temperature that ruined our outdoor plans for the weekend", "It was the sudden drop in temperature that ruined our outdoor plans for the weekend", "It is the sudden drop in temperature that ruined our outdoor plans for the weekend"] },
+                        { id: "u4l1_10", prompt: "Her exceptional leadership skills brought the team to victory.<br>&rarr;", type: "text", answers: ["It's her exceptional leadership skills that brought the team to victory", "It was her exceptional leadership skills that brought the team to victory", "It is her exceptional leadership skills that brought the team to victory"] }
+                    ]
+                },
+                {
+                    heading: "Exercise 2: Rewrite each sentence using a cleft sentence with What.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Original Sentence: I want a sincere apology from the manager.<br>Cleft Transformation: What I want is a sincere apology from the manager.",
+                    items: [
+                        { id: "u4l1_11", prompt: "I really want a peaceful environment to practice.<br>&rarr;", type: "text", answers: ["What I really want is a peaceful environment to practice", "What I want is a peaceful environment to practice"] },
+                        { id: "u4l1_12", prompt: "She needs extra guidance from her instructor.<br>&rarr;", type: "text", answers: ["What she needs is extra guidance from her instructor"] },
+                        { id: "u4l1_13", prompt: "He meant that we should stay focused during lectures.<br>&rarr;", type: "text", answers: ["What he meant was that we should stay focused during lectures", "What he meant is that we should stay focused during lectures"] },
+                        { id: "u4l1_14", prompt: "Their constant interruptions frustrate me.<br>&rarr;", type: "text", answers: ["What frustrates me is their constant interruptions", "What makes me angry is their constant interruptions"] },
+                        { id: "u4l1_15", prompt: "I love most about this course is the interactive group work.<br>&rarr;", type: "text", answers: ["What I love most about this course is the interactive group work"] },
+                        { id: "u4l1_16", prompt: "We need clearer guidelines among the project members.<br>&rarr;", type: "text", answers: ["What we need is clearer guidelines among the project members"] },
+                        { id: "u4l1_17", prompt: "She wants to enhance her vocabulary before the test.<br>&rarr;", type: "text", answers: ["What she wants is to enhance her vocabulary before the test", "What she wants to do is enhance her vocabulary before the test"] },
+                        { id: "u4l1_18", prompt: "His rude remarks annoy me the most.<br>&rarr;", type: "text", answers: ["What annoys me the most is his rude remarks", "What bothers me the most is his rude remarks"] },
+                        { id: "u4l1_19", prompt: "They discovered a hidden treasure chest beneath the old oak tree.<br>&rarr;", type: "text", answers: ["What they discovered beneath the old oak tree was a hidden treasure chest", "What they discovered was a hidden treasure chest beneath the old oak tree"] },
+                        { id: "u4l1_20", prompt: "We appreciate your prompt assistance during the emergency.<br>&rarr;", type: "text", answers: ["What we appreciate is your prompt assistance during the emergency", "What we appreciate most is your prompt assistance during the emergency"] }
+                    ]
+                }
+            ]
+        },
+        u4l2: {
+            title: "U4L2: Adverb Clauses of Condition",
+            sections: [
+                {
+                    heading: "Exercise 1: Choose the statement with the same meaning.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Original Statement: Only if you study hard will you pass the final exam.<br>Equivalent Meaning: Unless you study hard, you won't pass the final exam.",
+                    items: [
+                        { id: "u4l2_1", prompt: "Only if he attends a seminar on public speaking will my brother overcome his stage fright.", type: "mcq", options: ["a. Unless my brother attends a seminar, he won't overcome his stage fright.", "b. Whether or not my brother attends a seminar, he won't overcome his stage fright."], answer: "a. Unless my brother attends a seminar, he won't overcome his stage fright." },
+                        { id: "u4l2_2", prompt: "Students should try not to stress out when their professor gives them constructive criticism. Otherwise, they won't be able to grow from it.", type: "mcq", options: ["a. No matter how stressed students get when their professor gives them constructive criticism, they won't grow from it.", "b. Unless students try not to stress out when their professor gives them constructive criticism, they won't grow from it."], answer: "b. Unless students try not to stress out when their professor gives them constructive criticism, they won't grow from it." },
+                        { id: "u4l2_3", prompt: "Even if I try not to worry so much, my parents still say I do.", type: "mcq", options: ["a. My parents say I worry, no matter what I do.", "b. My parents say I worry unless I try not to."], answer: "a. My parents say I worry, no matter what I do." },
+                        { id: "u4l2_4", prompt: "My brother finds it hard to wake up early unless he sets multiple alarms on his phone.", type: "mcq", options: ["a. If he doesn't set multiple alarms on his phone, my brother finds it hard to wake up early.", "b. If he doesn't set multiple alarms on his phone, he doesn't find it hard to wake up early."], answer: "a. If he doesn't set multiple alarms on his phone, my brother finds it hard to wake up early." },
+                        { id: "u4l2_5", prompt: "Whether or not you think constructive criticism is useful, you should learn to accept it.", type: "mcq", options: ["a. You should learn to accept constructive criticism, no matter what you think.", "b. Only if you think constructive criticism is useful should you learn to accept it."], answer: "a. You should learn to accept constructive criticism, no matter what you think." },
+                        { id: "u4l2_6", prompt: "Only if she practices every single day will Maria master the piano piece.", type: "mcq", options: ["a. Unless she practices every single day, Maria won't master the piano piece.", "b. Whether or not she practices every single day, Maria will master the piano piece."], answer: "a. Unless she practices every single day, Maria won't master the piano piece." },
+                        { id: "u4l2_7", prompt: "Employees must wear safety gear on the factory floor. Otherwise, they might face serious injuries.", type: "mcq", options: ["a. No matter what safety gear employees wear on the factory floor, they will face serious injuries.", "b. Unless employees wear safety gear on the factory floor, they might face serious injuries."], answer: "b. Unless employees wear safety gear on the factory floor, they might face serious injuries." },
+                        { id: "u4l2_8", prompt: "Even if I apologize sincerely, my friend refuses to speak to me.", type: "mcq", options: ["a. My friend refuses to speak to me, no matter what I do.", "b. My friend refuses to speak to me unless I apologize sincerely."], answer: "a. My friend refuses to speak to me, no matter what I do." },
+                        { id: "u4l2_9", prompt: "Only if the weather clears up will the flight depart on schedule.", type: "mcq", options: ["a. Unless the weather clears up, the flight won't depart on schedule.", "b. Whether or not the weather clears up, the flight will depart on schedule."], answer: "a. Unless the weather clears up, the flight won't depart on schedule." },
+                        { id: "u4l2_10", prompt: "Whether or not you agree with the new policy, compliance is mandatory for all staff members.", type: "mcq", options: ["a. You must comply with the new policy, no matter your personal opinion.", "b. You only need to comply with the new policy if you agree with it."], answer: "a. You must comply with the new policy, no matter what your personal opinion is." }
+                    ]
+                },
+                {
+                    heading: "Exercise 2: Complete each statement.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Sentence: ________ it rains heavily tomorrow, the outdoor sports festival will still take place as scheduled.<br>Correct Option: Even if (or Whether or not)",
+                    items: [
+                        { id: "u4l2_11", prompt: "__________ David is stubborn, his teammates enjoy collaborating with him.", type: "dropdown", options: ["Whether or not", "Unless"], answer: "Whether or not" },
+                        { id: "u4l2_12", prompt: "__________ you start showing more respect to your peers, I won't support your application.", type: "dropdown", options: ["Only if", "Unless"], answer: "Unless" },
+                        { id: "u4l2_13", prompt: "Anna gets nervous during interviews __________ she's not ready for technical questions.", type: "dropdown", options: ["only if", "if only"], answer: "only if" },
+                        { id: "u4l2_14", prompt: "Tom's friends study with him __________ he falls behind in the readings.", type: "dropdown", options: ["even if", "unless"], answer: "even if" },
+                        { id: "u4l2_15", prompt: "__________ she loses her temper, Jessica usually handles stressful situations well.", type: "dropdown", options: ["If only", "Unless"], answer: "Unless" },
+                        { id: "u4l2_16", prompt: "__________ he waits until the last minute does Kevin fail an exam.", type: "dropdown", options: ["Only if", "Even if"], answer: "Only if" },
+                        { id: "u4l2_17", prompt: "__________ John feels exhausted, he always finishes his daily tasks.", type: "dropdown", options: ["Even if", "Only if"], answer: "Even if" },
+                        { id: "u4l2_18", prompt: "__________ my supervisors approve my proposal, I intend to launch the project.", type: "dropdown", options: ["Whether or not", "Unless"], answer: "Whether or not" },
+                        { id: "u4l2_19", prompt: "__________ you submit your registration form by Friday, your seat will be canceled.", type: "dropdown", options: ["Unless", "Even if"], answer: "Unless" },
+                        { id: "u4l2_20", prompt: "__________ you practice every day, you will not master fluent conversation skills.", type: "dropdown", options: ["Unless", "Whether or not"], answer: "Unless" }
+                    ]
+                }
+            ]
+        },
+        u5l1: {
+            title: "U5L1&2: Indirect Speech",
+            sections: [
+                {
+                    heading: "Exercise A – Write each sentence in indirect speech.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Direct Speech: He said, \"I am feeling extremely tired today.\"\nIndirect Speech: He said that he was feeling extremely tired that day.",
+                    items: [
+                        { id: "u5l1_1", prompt: "Coach Vance advised the team, \"Watch the training video tonight because there are useful tips on it.\"", type: "text", answers: ["Coach Vance advised the team to watch the training video that night because there were useful tips on it", "Coach Vance advised the team to watch the training video tonight because there were useful tips on it"] },
+                        { id: "u5l1_2", prompt: "Dr. Evans warned his client, \"Don't let daily stress ruin your health.\"", type: "text", answers: ["Dr. Evans warned his client not to let daily stress ruin his health", "Dr. Evans warned his client not to let daily stress ruin her health", "Dr. Evans warned his client not to let daily stress ruin their health"] },
+                        { id: "u5l1_3", prompt: "He told me, \"Stay positive and smile through the challenge.\"", type: "text", answers: ["He told me to stay positive and smile through the challenge"] },
+                        { id: "u5l1_4", prompt: "\"Don't look at those notes,\" the proctor instructed the students. \"It's cheating.\"", type: "text", answers: ["The proctor instructed the students not to look at those notes because it was cheating", "The proctor instructed the students not to look at those notes"] },
+                        { id: "u5l1_5", prompt: "\"Work hard today, relax tomorrow,\" a famous proverb reminds us.", type: "text", answers: ["A famous proverb reminds us to work hard today and relax tomorrow", "A famous proverb reminds us to work hard that day and relax the next day"] },
+                        { id: "u5l1_6", prompt: "The manager told us, \"Never touch the control panel without authorization.\"", type: "text", answers: ["The manager told us never to touch the control panel without authorization"] },
+                        { id: "u5l1_7", prompt: "\"Are you visiting the museum next weekend?\" Mark's brother asked him.", type: "text", answers: ["Mark's brother asked him if he was visiting the museum the following weekend", "Mark's brother asked him whether he was visiting the museum the following weekend"] },
+                        { id: "u5l1_8", prompt: "Sarah said, \"Please don't ask how the interview went.\"", type: "text", answers: ["Sarah asked me not to ask how the interview had gone", "Sarah asked not to ask how the interview went"] },
+                        { id: "u5l1_9", prompt: "The teacher told the class, \"Submit your final research papers by Friday afternoon.\"", type: "text", answers: ["The teacher told the class to submit their final research papers by Friday afternoon"] },
+                        { id: "u5l1_10", prompt: "My supervisor asked me, \"Did you finish reviewing the budget report yesterday?\"", type: "text", answers: ["My supervisor asked me if I had finished reviewing the budget report the day before", "My supervisor asked me whether I had finished reviewing the budget report the previous day"] }
+                    ]
+                },
+                {
+                    heading: "Exercise B – Complete the sentences with a form of say, tell, or ask.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Sentence: She ________ me that the presentation would start at ten o'clock.<br>Correct Choice: told",
+                    items: [
+                        { id: "u5l1_11", prompt: "She __________ the cashier if she could pay using a digital wallet.", type: "dropdown", options: ["asked", "said", "told"], answer: "asked" },
+                        { id: "u5l1_12", prompt: "We __________ that we would return later when the shop was less crowded.", type: "dropdown", options: ["said", "told", "asked"], answer: "said" },
+                        { id: "u5l1_13", prompt: "He __________ his colleagues that he would be arriving a bit late.", type: "dropdown", options: ["told", "said", "asked"], answer: "told" },
+                        { id: "u5l1_14", prompt: "She __________ to her mentor that she required additional guidance.", type: "dropdown", options: ["said", "told", "asked"], answer: "said" },
+                        { id: "u5l1_15", prompt: "They __________ the officer that they were ready to share details about the incident.", type: "dropdown", options: ["told", "said", "asked"], answer: "told" },
+                        { id: "u5l1_16", prompt: "I __________ them if they liked the documentary.", type: "dropdown", options: ["asked", "said", "told"], answer: "asked" },
+                        { id: "u5l1_17", prompt: "He __________ me where I had placed the missing documents.", type: "dropdown", options: ["asked", "said", "told"], answer: "asked" },
+                        { id: "u5l1_18", prompt: "They __________ us to submit our reports before Friday afternoon.", type: "dropdown", options: ["told", "asked", "said"], answer: "told" },
+                        { id: "u5l1_19", prompt: "The receptionist __________ the visitors to wait in the main lobby.", type: "dropdown", options: ["told", "said", "asked"], answer: "told" },
+                        { id: "u5l1_20", prompt: "My friend __________ me why I looked so worried.", type: "dropdown", options: ["asked", "said", "told"], answer: "asked" }
+                    ]
+                },
+                {
+                    heading: "Exercise C – Change to direct speech. Write what the people actually said.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Indirect Speech: He mentioned that he had finished his assignment.<br>Direct Speech: He said, \"I have finished my assignment.\"",
+                    items: [
+                        { id: "u5l1_21", prompt: "My brother told me he had read a book about mindfulness and it had altered his perspective.<br>&rarr;", type: "text", answers: ["I have read a book about mindfulness and it has altered my perspective", "My brother: \"I have read a book about mindfulness and it has altered my perspective\""] },
+                        { id: "u5l1_22", prompt: "Clara told me she had been practicing yoga in order to lower her daily stress.<br>&rarr;", type: "text", answers: ["I have been practicing yoga in order to lower my daily stress", "Clara: \"I have been practicing yoga in order to lower my daily stress\""] },
+                        { id: "u5l1_23", prompt: "Researchers suggested that if anxiety could weaken immunity, humor might be able to boost wellness.<br>&rarr;", type: "text", answers: ["If anxiety can weaken immunity, humor may be able to boost wellness", "Researchers: \"If anxiety can weaken immunity, humor may be able to boost wellness\""] },
+                        { id: "u5l1_24", prompt: "They admitted they never would have booked a flight if they had known flights would be canceled.<br>&rarr;", type: "text", answers: ["We never would have booked a flight if we had known flights would be canceled", "They: \"We never would have booked a flight if we had known flights would be canceled\""] },
+                        { id: "u5l1_25", prompt: "The teacher explained that the earth orbits the sun.<br>&rarr;", type: "text", answers: ["The earth orbits the sun", "Teacher: \"The earth orbits the sun\""] },
+                        { id: "u5l1_26", prompt: "Tom mentioned that he was working on a new project that week.<br>&rarr;", type: "text", answers: ["I am working on a new project this week", "Tom: \"I am working on a new project this week\""] },
+                        { id: "u5l1_27", prompt: "Lisa stated that she had finished her homework the night before.<br>&rarr;", type: "text", answers: ["I finished my homework last night", "Lisa: \"I finished my homework last night\""] },
+                        { id: "u5l1_28", prompt: "The guide told us that we could take photographs there.<br>&rarr;", type: "text", answers: ["You can take photographs here", "Guide: \"You can take photographs here\""] },
+                        { id: "u5l1_29", prompt: "Mark explained that he had missed the morning train because his alarm clock failed.<br>&rarr;", type: "text", answers: ["I missed the morning train because my alarm clock failed", "Mark: \"I missed the morning train because my alarm clock failed\""] },
+                        { id: "u5l1_30", prompt: "Anna replied that she was planning to visit her grandparents the following weekend.<br>&rarr;", type: "text", answers: ["I am planning to visit my grandparents next weekend", "Anna: \"I am planning to visit my grandparents next weekend\""] }
+                    ]
+                },
+                {
+                    heading: "Exercise D – Rewrite in indirect speech.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Direct Speech: She asked, \"Where are you traveling next month?\"\nIndirect Speech: She asked where I was traveling the following month.",
+                    items: [
+                        { id: "u5l1_31", prompt: "When no one understood her explanation, Emma asked herself, \"What did I misunderstand?\"<br>&rarr;", type: "text", answers: ["Emma asked herself what she had misunderstood", "When no one understood her explanation, Emma asked herself what she had misunderstood"] },
+                        { id: "u5l1_32", prompt: "On Friday nights, our children frequently ask, \"Can we stay up late to watch the movie marathon?\"<br>&rarr;", type: "text", answers: ["On Friday nights, our children frequently ask if they can stay up late to watch the movie marathon", "Our children frequently ask if they can stay up late to watch the movie marathon"] },
+                        { id: "u5l1_33", prompt: "Lucas asked Chloe, \"Is Instagram your favorite social media network?\"<br>&rarr;", type: "text", answers: ["Lucas asked Chloe if Instagram was her favorite social media network", "Lucas asked Chloe whether Instagram was her favorite social media network"] },
+                        { id: "u5l1_34", prompt: "Rachel's partner will definitely ask her, \"What time does the presentation in the auditorium start?\"<br>&rarr;", type: "text", answers: ["Rachel's partner will definitely ask her what time the presentation in the auditorium starts"] },
+                        { id: "u5l1_35", prompt: "Daniel asked everyone, \"Did you really think that documentary was inspiring?\"<br>&rarr;", type: "text", answers: ["Daniel asked everyone if they really thought that documentary was inspiring", "Daniel asked everyone whether they really thought that documentary was inspiring"] },
+                        { id: "u5l1_36", prompt: "The receptionist asked me, \"Where are you heading right now?\"<br>&rarr;", type: "text", answers: ["The receptionist asked me where I was heading right then"] },
+                        { id: "u5l1_37", prompt: "The children asked, \"Will we visit the amusement park tomorrow?\"<br>&rarr;", type: "text", answers: ["The children asked if they would visit the amusement park the next day", "The children asked whether they would visit the amusement park the following day"] },
+                        { id: "u5l1_38", prompt: "My friend asked, \"Have you ever traveled abroad?\"<br>&rarr;", type: "text", answers: ["My friend asked if I had ever traveled abroad", "My friend asked whether I had ever traveled abroad"] },
+                        { id: "u5l1_39", prompt: "The manager asked the applicant, \"How many years of experience do you have in marketing?\"<br>&rarr;", type: "text", answers: ["The manager asked the applicant how many years of experience they had in marketing", "The manager asked the applicant how many years of experience he had in marketing"] },
+                        { id: "u5l1_40", prompt: "David asked his colleague, \"Will you be attending the seminar tomorrow afternoon?\"<br>&rarr;", type: "text", answers: ["David asked his colleague if he would be attending the seminar the next day", "David asked his colleague whether she would be attending the seminar the following afternoon"] }
+                    ]
+                },
+                {
+                    heading: "Exercise E – Correct the embedded questions.",
+                    sampleText: "<strong>Complete Sample Reference:</strong><br>Incorrect Sentence: Can you tell me where did you park your car?<br>Corrected Version: Can you tell me where you parked your car?",
+                    items: [
+                        { id: "u5l1_41", prompt: "She wanted to know how did I like the cartoons in this week's New Yorker magazine.<br>&rarr;", type: "text", answers: ["She wanted to know how I liked the cartoons in this week's New Yorker magazine"] },
+                        { id: "u5l1_42", prompt: "I asked who did he call to get tickets for the comedy show.<br>&rarr;", type: "text", answers: ["I asked who he called to get tickets for the comedy show", "I asked who he had called to get tickets for the comedy show"] },
+                        { id: "u5l1_43", prompt: "My supervisor asked me how long would it take for me to draft the proposal.<br>&rarr;", type: "text", answers: ["My supervisor asked me how long it would take for me to draft the proposal"] },
+                        { id: "u5l1_44", prompt: "Most travelers want to know when should they check in to get good rooms.<br>&rarr;", type: "text", answers: ["Most travelers want to know when they should check in to get good rooms"] },
+                        { id: "u5l1_45", prompt: "He wondered where did she leave her keys.<br>&rarr;", type: "text", answers: ["He wondered where she left her keys", "He wondered where she had left her keys"] },
+                        { id: "u5l1_46", prompt: "I tried to find out what time does the library close.<br>&rarr;", type: "text", answers: ["I tried to find out what time the library closed"] },
+                        { id: "u5l1_47", prompt: "She asked me why was I late for the meeting.<br>&rarr;", type: "text", answers: ["She asked me why I was late for the meeting"] },
+                        { id: "u5l1_48", prompt: "They wanted to know who has broken the window.<br>&rarr;", type: "text", answers: ["They wanted to know who had broken the window"] },
+                        { id: "u5l1_49", prompt: "Can you explain why did the train arrive late this morning?<br>&rarr;", type: "text", answers: ["Can you explain why the train arrived late this morning"] },
+                        { id: "u5l1_50", prompt: "Nobody knows where did they hide the spare equipment.<br>&rarr;", type: "text", answers: ["Nobody knows where they hid the spare equipment", "Nobody knows where they had hidden the spare equipment"] }
+                    ]
+                }
+            ]
+        }
+    };
+
+    let historyStack = ['main-choice-screen'];
+
+    function goToScreen(screenId, pushHistory = true) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        window.scrollTo(0, 0);
+
+        if (pushHistory) {
+            historyStack.push(screenId);
+            history.pushState({ screen: screenId }, "", "");
+        }
+
+        if (screenId === 'review-dashboard-screen') {
+            initDashboard();
+        } else if (screenId === 'practice-category-screen') {
+            renderPracticeCategories();
+        }
+    }
+
+    function goToVocabularyHome() {
+        goToScreen('home-screen', true);
+    }
+
+    function goToGrammarHub() {
+        goToScreen('grammar-home-screen', true);
+    }
+
+    function goBack() {
+        if (historyStack.length > 1) {
+            historyStack.pop();
+            const prevScreen = historyStack[historyStack.length - 1];
+            goToScreen(prevScreen, false);
+        } else {
+            goToScreen('main-choice-screen', false);
+        }
+    }
+
+    window.addEventListener('popstate', (event) => {
+        if (historyStack.length > 1) {
+            historyStack.pop();
+            const prevScreen = historyStack[historyStack.length - 1];
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(prevScreen).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    });
+
+    window.history.replaceState({ screen: 'main-choice-screen' }, "");
+
+    function initDashboard() {
+        renderUnitPanel('Unit 4');
+        renderUnitPanel('Unit 5');
+    }
+
+    function switchDashboardTab(unitName) {
+        document.querySelectorAll('.dashboard-tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.unit-content-panel').forEach(panel => panel.classList.remove('active'));
+
+        if (unitName === 'Unit 4') {
+            document.getElementById('tab-btn-unit4').classList.add('active');
+            document.getElementById('panel-Unit-4').classList.add('active');
+        } else {
+            document.getElementById('tab-btn-unit5').classList.add('active');
+            document.getElementById('panel-Unit-5').classList.add('active');
+        }
+    }
+
+    function renderUnitPanel(unitName) {
+        const containerId = `categories-container-${unitName.replace(' ', '-')}`;
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        const unitItems = vocabData.filter(item => item.unit === unitName);
+        const categories = {};
+        unitItems.forEach(item => {
+            if (!categories[item.category]) {
+                categories[item.category] = [];
+            }
+            categories[item.category].push(item);
+        });
+
+        for (const [catName, items] of Object.entries(categories)) {
+            const groupDiv = document.createElement('div');
+            groupDiv.className = 'review-category-group';
+
+            const heading = document.createElement('div');
+            heading.className = 'review-category-heading';
+            heading.innerHTML = `📂 ${catName}`;
+            groupDiv.appendChild(heading);
+
+            const flexDiv = document.createElement('div');
+            flexDiv.className = 'review-tags-flex';
+
+            items.forEach(item => {
+                const badge = document.createElement('div');
+                badge.className = 'word-badge';
+                badge.innerText = item.phrase;
+                badge.onclick = () => openWordModal(item);
+                flexDiv.appendChild(badge);
+            });
+
+            groupDiv.appendChild(flexDiv);
+            container.appendChild(groupDiv);
+        }
+    }
+
+    function openWordModal(item) {
+        document.getElementById('modal-category-tag').innerText = `${item.unit} • ${item.category}`;
+        document.getElementById('modal-phrase').innerText = item.phrase;
+        document.getElementById('modal-explanation').innerText = item.explanation;
+        document.getElementById('modal-usage').innerText = item.usage;
+
+        const exList = document.getElementById('modal-examples');
+        exList.innerHTML = '';
+        item.examples.forEach(ex => {
+            const li = document.createElement('li');
+            li.innerText = ex;
+            exList.appendChild(li);
+        });
+
+        document.getElementById('word-modal').classList.add('active');
+    }
+
+    function closeWordModal(e) {
+        if (e.target.id === 'word-modal') {
+            document.getElementById('word-modal').classList.remove('active');
+        }
+    }
+
+    function closeWordModalDirect() {
+        document.getElementById('word-modal').classList.remove('active');
+    }
+
+    function renderPracticeCategories() {
+        const container = document.getElementById('practice-categories-list');
+        container.innerHTML = '';
+
+        const units = {};
+        vocabData.forEach(item => {
+            if (!units[item.unit]) units[item.unit] = [];
+            if (!units[item.unit].includes(item.category)) {
+                units[item.unit].push(item.category);
+            }
+        });
+
+        for (const [unitName, categories] of Object.entries(units)) {
+            const unitTitle = document.createElement('div');
+            unitTitle.className = 'unit-section-title';
+            unitTitle.innerHTML = `🎯 ${unitName}`;
+            container.appendChild(unitTitle);
+
+            categories.forEach(cat => {
+                const btn = document.createElement('div');
+                btn.className = 'category-btn';
+                btn.innerHTML = `<span>${cat}</span><span class="arrow">→</span>`;
+                btn.onclick = () => {
+                    practiceCategory = cat;
+                    document.getElementById('practice-selected-title').innerText = cat;
+                    goToScreen('practice-type-screen', true);
+                };
+                container.appendChild(btn);
+            });
+        }
+    }
+
+    function startWorksheetSession(type) {
+        practiceType = type;
+        const categoryItems = vocabData.filter(item => item.category === practiceCategory);
+        const allPhrasesInCategory = categoryItems.map(i => i.phrase);
+
+        worksheetQuestions = categoryItems.map((item, index) => {
+            return {
+                id: index,
+                phrase: item.phrase,
+                explanation: item.explanation,
+                example: item.examples[0].replace(new RegExp(item.phrase, 'gi'), '_____'),
+                options: [...allPhrasesInCategory].sort(() => Math.random() - 0.5)
+            };
+        });
+
+        goToScreen('practice-worksheet-screen', true);
+        document.getElementById('worksheet-title-text').innerText = `${practiceCategory} — ${type === 'meaning' ? 'Context Gap-Filling' : 'Definition Matching'}`;
+        document.getElementById('score-banner').classList.remove('show');
+        document.getElementById('submit-worksheet-btn').style.display = 'block';
+
+        renderWorksheet();
+    }
+
+    function renderWorksheet() {
+        const container = document.getElementById('worksheet-questions-container');
+        container.innerHTML = '';
+
+        worksheetQuestions.forEach((q, idx) => {
+            const row = document.createElement('div');
+            row.className = 'question-row';
+            row.id = `q-row-${q.id}`;
+
+            let promptText = '';
+            if (practiceType === 'meaning') {
+                promptText = `${idx + 1}. Complete the sentence context: "${q.example}"`;
+            } else {
+                promptText = `${idx + 1}. Which word or phrase matches this definition/scenario?<br><em style="color:var(--text-muted); font-size:1rem; font-weight:700;">"${q.explanation}"</em>`;
+            }
+
+            let optionsHtml = `<option value="" disabled selected>-- Click here to view all ${q.options.length} options --</option>`;
+            q.options.forEach(opt => {
+                optionsHtml += `<option value="${opt}">${opt}</option>`;
+            });
+
+            row.innerHTML = `
+                <div class="question-statement">${promptText}</div>
+                <select class="dropdown-select" id="select-${q.id}">
+                    ${optionsHtml}
+                </select>
+                <div class="row-feedback" id="feedback-${q.id}">
+                    <div id="diff-text-${q.id}"></div>
+                    <div class="row-explanation" id="expl-text-${q.id}"><strong>Explanation:</strong> ${q.explanation}</div>
+                </div>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function submitWorksheet() {
+        let score = 0;
+        let total = worksheetQuestions.length;
+
+        worksheetQuestions.forEach(q => {
+            const selectElem = document.getElementById(`select-${q.id}`);
+            const rowElem = document.getElementById(`q-row-${q.id}`);
+            const feedbackElem = document.getElementById(`feedback-${q.id}`);
+            const diffTextElem = document.getElementById(`diff-text-${q.id}`);
+
+            const selectedVal = selectElem.value;
+            const isCorrect = (selectedVal && selectedVal.toLowerCase() === q.phrase.toLowerCase());
+
+            selectElem.disabled = true;
+            feedbackElem.classList.add('show');
+
+            if (isCorrect) {
+                score++;
+                rowElem.classList.add('correct-row');
+                diffTextElem.innerHTML = `Your Answer: <span class="correct-text">${selectedVal}</span> ✓ (Spot On!)`;
+            } else {
+                rowElem.classList.add('incorrect-row');
+                if (!selectedVal) {
+                    diffTextElem.innerHTML = `Your Answer: <span class="wrong-text">No answer selected</span> | Correct Answer: <span class="correct-text">${q.phrase}</span>`;
+                } else {
+                    diffTextElem.innerHTML = `Your Answer: <span class="wrong-text">${selectedVal}</span> ✗ | Correct Answer: <span class="correct-text">${q.phrase}</span>`;
+                }
+            }
+        });
+
+        const banner = document.getElementById('score-banner');
+        banner.classList.add('show');
+        document.getElementById('score-display-num').innerText = `${score} / ${total}`;
+        document.getElementById('submit-worksheet-btn').style.display = 'none';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let grammarCurrentUnitKey = '';
+    let grammarCurrentSectionIndex = null;
+
+    function openGrammarExerciseList(unitKey) {
+        grammarCurrentUnitKey = unitKey;
+        const unit = grammarExerciseData[unitKey];
+        document.getElementById('grammar-lesson-main-title').innerText = unit.title;
+
+        const container = document.getElementById('grammar-exercise-cards-container');
+        container.innerHTML = '';
+
+        const iconList = ['🚀', '🎯', '💬', '📝', '⭐'];
+
+        unit.sections.forEach((section, index) => {
+            const card = document.createElement('div');
+            card.className = 'card-box';
+            card.innerHTML = `
+                <div class="card-icon">${iconList[index % iconList.length]}</div>
+                <div class="card-title">${section.heading}</div>
+                <div class="card-desc">Click here to start practicing this set of items with a complete reference sample and full evaluation.</div>
+            `;
+            card.onclick = () => startGrammarSingleExercise(index);
+            container.appendChild(card);
+        });
+
+        goToScreen('grammar-exercise-list-screen', true);
+    }
+
+    function startGrammarSingleExercise(sectionIndex) {
+        grammarCurrentSectionIndex = sectionIndex;
+        const unit = grammarExerciseData[grammarCurrentUnitKey];
+        const section = unit.sections[sectionIndex];
+
+        goToScreen('grammar-worksheet-screen', true);
+        document.getElementById('grammar-worksheet-title-text').innerText = section.heading;
+        document.getElementById('grammar-score-banner').classList.remove('show');
+        document.getElementById('grammar-submit-worksheet-btn').style.display = 'block';
+
+        const container = document.getElementById('grammar-worksheet-questions-container');
+        container.innerHTML = '';
+
+        if (section.sampleText) {
+            const sampleDiv = document.createElement('div');
+            sampleDiv.className = 'sample-box';
+            sampleDiv.innerHTML = `${section.sampleText}`;
+            container.appendChild(sampleDiv);
+        }
+
+        section.items.forEach((q, idx) => {
+            const row = document.createElement('div');
+            row.className = 'question-row';
+            row.id = `grammar-q-row-${q.id}`;
+
+            let inputHtml = '';
+            if (q.type === 'text') {
+                inputHtml = `<input type="text" class="text-input" id="grammar-input-${q.id}" placeholder="Type your answer here...">`;
+            } else if (q.type === 'dropdown') {
+                inputHtml = `<select class="dropdown-select" id="grammar-input-${q.id}">
+                    <option value="" disabled selected>-- Select option (Dropdown) --</option>`;
+                q.options.forEach(opt => {
+                    inputHtml += `<option value="${opt}">${opt}</option>`;
+                });
+                inputHtml += `</select>`;
+            } else if (q.type === 'mcq') {
+                inputHtml = `<div class="mcq-group" id="grammar-input-${q.id}">`;
+                q.options.forEach((opt) => {
+                    inputHtml += `<label class="mcq-option-label">
+                        <input type="radio" name="grammar-mcq-${q.id}" value="${opt}">
+                        <span>${opt}</span>
+                    </label>`;
+                });
+                inputHtml += `</div>`;
+            }
+
+            row.innerHTML = `
+                <div class="question-statement"><strong>${idx + 1}.</strong> ${q.prompt}</div>
+                ${inputHtml}
+                <div class="row-feedback" id="grammar-feedback-${q.id}">
+                    <div id="grammar-diff-text-${q.id}"></div>
+                </div>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function submitGrammarWorksheet() {
+        const unit = grammarExerciseData[grammarCurrentUnitKey];
+        const section = unit.sections[grammarCurrentSectionIndex];
+        let score = 0;
+        let total = 0;
+
+        section.items.forEach(q => {
+            total++;
+            const rowElem = document.getElementById(`grammar-q-row-${q.id}`);
+            const feedbackElem = document.getElementById(`grammar-feedback-${q.id}`);
+            const diffTextElem = document.getElementById(`grammar-diff-text-${q.id}`);
+
+            let userAnswer = "";
+            let isCorrect = false;
+
+            if (q.type === 'text') {
+                const inputElem = document.getElementById(`grammar-input-${q.id}`);
+                userAnswer = inputElem ? inputElem.value.trim() : "";
+                const cleanUser = userAnswer.replace(/\.$/, "").toLowerCase();
+                isCorrect = q.answers.some(ans => ans.replace(/\.$/, "").toLowerCase() === cleanUser);
+                inputElem.disabled = true;
+            } else if (q.type === 'dropdown') {
+                const selectElem = document.getElementById(`grammar-input-${q.id}`);
+                userAnswer = selectElem ? selectElem.value : "";
+                isCorrect = (userAnswer === q.answer);
+                selectElem.disabled = true;
+            } else if (q.type === 'mcq') {
+                const checkedElem = document.querySelector(`input[name="grammar-mcq-${q.id}"]:checked`);
+                userAnswer = checkedElem ? checkedElem.value : "";
+                isCorrect = (userAnswer === q.answer);
+                document.querySelectorAll(`input[name="grammar-mcq-${q.id}"]`).forEach(el => el.disabled = true);
+            }
+
+            feedbackElem.classList.add('show');
+            let expectedDisplay = q.type === 'text' ? q.answers[0] : q.answer;
+
+            if (isCorrect) {
+                score++;
+                rowElem.classList.add('correct-row');
+                diffTextElem.innerHTML = `
+                    <div>Your Answer: <span class="correct-text">${userAnswer || '(Blank)'}</span> &check; (Correct!)</div>
+                `;
+            } else {
+                rowElem.classList.add('incorrect-row');
+                if (!userAnswer) {
+                    diffTextElem.innerHTML = `
+                        <div>Your Answer: <span class="wrong-text">No answer selected</span></div>
+                        <div style="margin-top: 4px;"><strong>Correct Answer:</strong> <span class="correct-text">${expectedDisplay}</span></div>
+                    `;
+                } else {
+                    diffTextElem.innerHTML = `
+                        <div>Your Answer: <span class="wrong-text">${userAnswer}</span> &cross;</div>
+                        <div style="margin-top: 4px;"><strong>Correct Answer:</strong> <span class="correct-text">${expectedDisplay}</span></div>
+                    `;
+                }
+            }
+        });
+
+        const banner = document.getElementById('grammar-score-banner');
+        banner.classList.add('show');
+        document.getElementById('grammar-score-display-num').innerText = `${score} / ${total}`;
+        document.getElementById('grammar-submit-worksheet-btn').style.display = 'none';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
